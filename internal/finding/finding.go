@@ -75,6 +75,7 @@ type Commit struct {
 	Author string `json:"author"`
 	Date   string `json:"date"`
 	InHead bool   `json:"inHead"`
+	Order  int    `json:"-"`
 }
 
 type Finding struct {

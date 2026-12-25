@@ -69,6 +69,13 @@ func EarliestLine(candidate, current finding.Finding) bool {
 	return candidate.Line < current.Line || candidate.Line == current.Line && candidate.Column < current.Column
 }
 
+func EarliestCommit(candidate, current finding.Finding) bool {
+	if candidate.Commit.Order != current.Commit.Order {
+		return candidate.Commit.Order < current.Commit.Order
+	}
+	return EarliestLine(candidate, current)
+}
+
 func (c *Collector) Add(result detect.Result, prefer Preference) {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()

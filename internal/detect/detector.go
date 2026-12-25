@@ -6,6 +6,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/sockmap/Sigilscan/internal/finding"
 	"github.com/sockmap/Sigilscan/internal/rules"
@@ -237,7 +238,7 @@ func (d *Detector) describe(path string, content []byte, accepted []candidate) R
 			Confidence:  found.rule.ConfidenceFor(found.verdict),
 			Path:        path,
 			Line:        line,
-			Column:      found.span.start - lineStart + 1,
+			Column:      utf8.RuneCount(content[lineStart:found.span.start]) + 1,
 			Redacted:    maskSecret(found.secret, found.rule.VisiblePrefix),
 			Snippet:     buildSnippet(content, found.span, spans[near:far], secrets[near:far]),
 			Entropy:     found.entropy,
