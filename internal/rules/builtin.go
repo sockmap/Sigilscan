@@ -271,7 +271,7 @@ func Builtin() []*Rule {
 			Remediation: "Change the password on the server and build the URL from the environment at start-up." + rewriteNotes,
 			Keywords:    []string{"://"},
 			Pattern:     regexp.MustCompile(`([a-zA-Z][a-zA-Z0-9+.-]{1,20})://([^\s:/@"'<>\x60]{0,64}):([^\s/@"'<>\x60]{3,128})@[A-Za-z0-9.\-\[]+`),
-			Lead:        24, Reach: 330, SecretGroups: []int{3}, Guessable: true,
+			Lead:        24, Reach: 330, CanFollow: credentialsFollow, SecretGroups: []int{3}, Guessable: true,
 			Check: checkConnectionURL,
 		},
 		{
@@ -280,7 +280,7 @@ func Builtin() []*Rule {
 			Remediation: "Change the password and load it from the environment or a secret manager." + rewriteNotes,
 			Keywords:    []string{"password", "passwd", "passphrase", "pwd"},
 			Pattern:     regexp.MustCompile(`(?i)([a-z0-9_.\-]{0,64}(?:password|passwd|passphrase|pwd)[a-z0-9_.\-]{0,40})` + assignment + quotedOrBare),
-			Lead:        64, Reach: 320, MinEntropy: 2.5, SecretGroups: []int{2, 3}, Guessable: true,
+			Lead:        64, Reach: 320, CanFollow: assignmentFollows, MinEntropy: 2.5, SecretGroups: []int{2, 3}, Guessable: true,
 			Check: checkPassword,
 		},
 		{
@@ -289,7 +289,7 @@ func Builtin() []*Rule {
 			Remediation: rotate + rewriteNotes,
 			Keywords:    []string{"secret", "token", "api_key", "apikey", "api-key", "access_key", "accesskey", "auth_key", "authkey", "signing_key", "encryption_key", "credential"},
 			Pattern:     regexp.MustCompile(`(?i)([a-z0-9_.\-]{0,64}(?:secret|token|api[_-]?key|access[_-]?key|auth[_-]?key|signing[_-]?key|encryption[_-]?key|credential)[a-z0-9_.\-]{0,40})` + assignment + `(?:["'\x60]([^"'\x60\r\n]{16,200})["'\x60]|([^\s"'\x60;,<>(){}\[\]\\]{16,200}))`),
-			Lead:        64, Reach: 320, MinEntropy: 3.5, SecretGroups: []int{2, 3}, Guessable: true,
+			Lead:        64, Reach: 320, CanFollow: assignmentFollows, MinEntropy: 3.5, SecretGroups: []int{2, 3}, Guessable: true,
 			Check: checkGenericSecret,
 		},
 	}

@@ -35,6 +35,7 @@ type Rule struct {
 	SecretGroups  []int
 	Lead          int
 	Reach         int
+	CanFollow     func(rest []byte) bool
 	TokenBytes    *ByteSet
 	MinEntropy    float64
 	VisiblePrefix int

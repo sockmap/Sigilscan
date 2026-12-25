@@ -75,6 +75,9 @@ func (d *Detector) findWindows(content []byte) map[int][]window {
 	d.machine.scan(content, func(h hit) {
 		index := d.owner[h.keyword]
 		rule := d.rules[index]
+		if rule.CanFollow != nil && !rule.CanFollow(content[h.end:min(len(content), h.end+rule.Reach)]) {
+			return
+		}
 		start := max(0, h.end-len(longestKeyword(rule))-rule.Lead)
 		end := min(len(content), h.end+rule.Reach)
 		existing := windows[index]
