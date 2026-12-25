@@ -1,0 +1,41 @@
+{
+  "name": "sigilscan-report",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 41400 --strictPort",
+    "build": "tsc && vite build",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "e2e": "node e2e/report.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "@fontsource-variable/spline-sans-mono": "^5.3.1",
+    "@phosphor-icons/react": "^2.1.10",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jsdom": "^31.3.0",
+    "playwright-core": "^1.66.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}
