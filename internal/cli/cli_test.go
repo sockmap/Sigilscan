@@ -8,7 +8,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"slices"
 	"strings"
 	"testing"
@@ -125,15 +124,11 @@ func TestConfigFromTheTarget(t *testing.T) {
 }
 
 func TestUnreadableFileMakesTheScanIncomplete(t *testing.T) {
-	if runtime.GOOS == "windows" || os.Geteuid() == 0 {
-		t.Skip("needs POSIX permissions and an ordinary user")
-	}
 	root := t.TempDir()
 	testgit.WriteFile(t, root, "a.txt", "x")
-	if err := os.Chmod(filepath.Join(root, "a.txt"), 0); err != nil {
-		t.Fatal(err)
-	}
+	makeUnreadable(t, filepath.Join(root, "a.txt"))
 	want(t, run("dir", root), cli.ExitIncomplete, "not scanned: a.txt")
+	want(t, run("dir", root, "--exit-zero"), cli.ExitClean, "not scanned: a.txt")
 }
 
 func TestHookBlocksARealCommit(t *testing.T) {
