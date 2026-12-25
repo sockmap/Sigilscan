@@ -17,6 +17,7 @@ const (
 	snippetMargin     = 60
 	snippetNeighbours = 40
 	opaqueEntropy     = 3.3
+	opaqueLookaround  = 256
 	opaquePattern     = `[A-Za-z0-9+/=_-]{20,}`
 	minSearchBytes    = 4
 )
@@ -46,15 +47,16 @@ func maskSecret(secret string, visible int) string {
 
 func buildSnippet(content []byte, focus span, spans []span, secrets [][]byte) string {
 	from, to := snippetBounds(content, focus)
-	masked := collectMasked(content, from, to, spans, secrets)
+	wideFrom, wideTo := max(0, from-opaqueLookaround), min(len(content), to+opaqueLookaround)
+	masked := withOpaqueRuns(content, wideFrom, wideTo, collectMasked(content, wideFrom, wideTo, spans, secrets))
 	var out strings.Builder
 	position := from
 	for _, s := range masked {
-		if s.end <= position {
+		if s.end <= position || s.start >= to {
 			continue
 		}
 		if s.start > position {
-			out.WriteString(maskOpaque(content[position:s.start]))
+			out.Write(content[position:s.start])
 			position = s.start
 		}
 		if s.start == position && s.visible > 0 {
@@ -64,7 +66,7 @@ func buildSnippet(content []byte, focus span, spans []span, secrets [][]byte) st
 		position = s.end
 	}
 	if position < to {
-		out.WriteString(maskOpaque(content[position:to]))
+		out.Write(content[position:to])
 	}
 	return strings.TrimSpace(Printable(out.String()))
 }
@@ -115,11 +117,26 @@ func collectMasked(content []byte, from, to int, spans []span, secrets [][]byte)
 	return masked
 }
 
-func maskOpaque(text []byte) string {
-	return opaqueRun.ReplaceAllStringFunc(string(text), func(run string) string {
-		if strings.ContainsAny(run, "0123456789") && rules.Entropy(run) >= opaqueEntropy {
-			return Mask
+func withOpaqueRuns(content []byte, from, to int, masked []span) []span {
+	all := masked
+	position := from
+	for _, s := range append(slices.Clone(masked), span{start: to, end: to}) {
+		if s.start > position {
+			all = append(all, opaqueRuns(content[position:s.start], position)...)
 		}
-		return run
-	})
+		position = max(position, s.end)
+	}
+	slices.SortStableFunc(all, func(a, b span) int { return a.start - b.start })
+	return all
+}
+
+func opaqueRuns(text []byte, offset int) []span {
+	var runs []span
+	for _, bounds := range opaqueRun.FindAllIndex(text, -1) {
+		run := string(text[bounds[0]:bounds[1]])
+		if strings.ContainsAny(run, "0123456789") && rules.Entropy(run) >= opaqueEntropy {
+			runs = append(runs, span{start: offset + bounds[0], end: offset + bounds[1]})
+		}
+	}
+	return runs
 }
