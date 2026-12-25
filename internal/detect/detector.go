@@ -175,7 +175,7 @@ func evaluate(rule *rules.Rule, path string, content []byte, offset int, groups 
 }
 
 func touchesToken(set *rules.ByteSet, content []byte, start, end int) bool {
-	return start > 0 && set.Has(content[start-1]) || end < len(content) && set.Has(content[end])
+	return start > 0 && content[start-1] != '=' && set.Has(content[start-1]) || end < len(content) && set.Has(content[end])
 }
 
 func groupStrings(content []byte, groups []int) []string {
