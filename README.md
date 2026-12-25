@@ -8,6 +8,10 @@ Sigilscan looks for leaked credentials in a folder, in everything a git reposito
 
 ![HTML report of a generated fixture repository](assets/report.png)
 
+The seal on the report is broken when secrets were found, whole when none were, and only outlined when files could not be read. The page follows the light or dark setting of the system:
+
+![The same report in the dark theme](assets/report-dark.png)
+
 ## What it does
 
 - **Folders:** walks in parallel and honours nested `.gitignore` files, `.git/info/exclude` and `.sigilscanignore`. UTF-16 files, which PowerShell likes to write, are decoded.
