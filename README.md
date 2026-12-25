@@ -95,7 +95,7 @@ A baseline holds no secrets. For rules whose values people choose, such as passw
 | 102 | 1,480 | 1,239 | 71 | 94.6% | 83.7% |
 | 103 | 1,480 | 1,240 | 75 | 94.3% | 83.8% |
 
-- **Missed:** 240 of the 1,480 are planted in forms no rule covers: base64 in Kubernetes manifests, XML elements, prose, literals split in two, passwords under eight characters, and names that do not suggest a secret. All 240 are missed.
+- **Missed:** 240 of the 1,480 are planted in forms no rule covers: base64 in Kubernetes manifests, XML elements, prose, literals split in two, passwords under eight characters, and names that do not suggest a secret. All 240 are missed, along with up to three ordinary values per run.
 - **False alarms:** random values under names such as `next_page_token` and `credential_id`.
 
 **Speed:** 280 MiB of generated code-like text in 300 files took 0.32 to 0.35 s with `--workers 3`, and 10,350 small files took 0.27 to 0.34 s. This was a shared 24-core Windows 11 machine with the files already in the disk cache.
