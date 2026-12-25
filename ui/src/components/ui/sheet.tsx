@@ -22,9 +22,9 @@ export function Sheet({ label, onClose, children }: { label: string; onClose: ()
         onClose()
       }}
       onClick={(event) => event.target === event.currentTarget && onClose()}
-      className="animate-rise fixed inset-x-0 top-auto bottom-0 m-0 max-h-[88dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-2xl bg-surface text-ink"
+      className="animate-rise fixed inset-x-0 top-auto bottom-0 m-0 max-h-[88dvh] w-full max-w-none overflow-y-auto overscroll-contain border-t-4 border-double border-line bg-paper text-ink"
     >
-      <div className="sticky top-0 z-10 flex justify-end bg-surface/95 px-3 pt-3">
+      <div className="sticky top-0 z-10 flex justify-end bg-paper px-3 pt-3">
         <Button variant="ghost" size="icon" aria-label="Close details" onClick={onClose}>
           <XIcon weight="duotone" className="size-5" aria-hidden />
         </Button>

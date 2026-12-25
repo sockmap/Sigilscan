@@ -1,10 +1,14 @@
 import { cn } from '../lib/cn'
 import { countBySeverity, formatBytes, formatDate, formatDuration, plural, severities, type Report, type Severity } from '../lib/report'
+import { WaxSeal, type SealState } from './logo'
 import { SeverityIcon } from './severity'
 
 const modes: Record<string, string> = { dir: 'Folder', git: 'Git history', staged: 'Staged changes' }
 
-const bars: Record<Severity, string> = { critical: 'bg-critical', high: 'bg-high', medium: 'bg-medium', low: 'bg-low' }
+function sealFor(report: Report): SealState {
+  if (report.findings.length > 0) return 'broken'
+  return report.scan.problems.length > 0 ? 'unsealed' : 'intact'
+}
 
 function headline(report: Report): string {
   const count = report.findings.length
@@ -33,17 +37,18 @@ export function Summary({ report }: { report: Report }) {
     ['Took', formatDuration(scan.durationMs)],
   ]
   return (
-    <section aria-labelledby="headline">
-      <p className="font-mono text-sm break-all text-muted">{scan.target}</p>
-      <h1 id="headline" className="mt-1 max-w-[24ch] text-4xl leading-[1.08] font-bold tracking-[-0.025em] text-balance sm:text-5xl">
+    <section aria-labelledby="headline" className="text-center">
+      <WaxSeal state={sealFor(report)} className="animate-press mx-auto -mt-[4.75rem] size-32 sm:-mt-[6.5rem] sm:size-40" />
+      <p className="mt-2 font-mono text-base break-all text-muted">{scan.target}</p>
+      <h1 id="headline" className="mt-1 font-display text-[2.625rem] leading-[1.05] text-balance sm:text-[4rem]">
         {headline(report)}
       </h1>
-      <p className="mt-3 max-w-[60ch] text-muted">{detail(report)}</p>
-      <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+      <p className="mx-auto mt-3 max-w-[58ch] text-lg text-pretty text-muted italic empty:hidden">{detail(report)}</p>
+      <dl className="mt-6 grid grid-cols-2 border-y-4 border-double border-line py-1.5 text-left sm:flex sm:justify-between sm:gap-6">
         {facts.map(([name, value]) => (
-          <div key={name}>
-            <dt className="text-muted">{name}</dt>
-            <dd className="font-medium tabular-nums">{value}</dd>
+          <div key={name} className="py-1">
+            <dt className="text-base text-muted italic">{name}</dt>
+            <dd className="tabular-nums">{value}</dd>
           </div>
         ))}
       </dl>
@@ -59,9 +64,8 @@ interface FilterProps {
 
 export function SeverityFilter({ report, selected, onToggle }: FilterProps) {
   const counts = countBySeverity(report.findings)
-  const largest = Math.max(...Object.values(counts), 1)
   return (
-    <div role="group" aria-label="Filter by severity" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <div role="group" aria-label="Filter by severity" className="grid grid-cols-2 gap-x-6 sm:grid-cols-4 sm:gap-x-0">
       {severities.map((severity) => (
         <button
           key={severity}
@@ -70,18 +74,13 @@ export function SeverityFilter({ report, selected, onToggle }: FilterProps) {
           disabled={counts[severity] === 0}
           onClick={() => onToggle(severity)}
           className={cn(
-            'rounded-xl border border-line bg-surface p-3 text-left transition-colors enabled:hover:bg-raised disabled:opacity-55',
-            selected.has(severity) && 'border-seal bg-raised ring-1 ring-seal',
+            'flex items-center gap-2 border-b-2 border-line px-1 py-2 text-left transition-colors enabled:hover:bg-shade disabled:text-muted sm:px-4',
+            selected.has(severity) && 'border-seal bg-shade',
           )}
         >
-          <span className="flex items-center gap-2 text-sm font-medium">
-            <SeverityIcon severity={severity} />
-            <span className="first-letter:uppercase">{severity}</span>
-            <span className="ml-auto text-xl font-bold tabular-nums">{counts[severity]}</span>
-          </span>
-          <span className="mt-2.5 block h-1 rounded-full bg-line/70">
-            <span className={cn('block h-full rounded-full', bars[severity])} style={{ width: `${(counts[severity] / largest) * 100}%` }} />
-          </span>
+          <SeverityIcon severity={severity} className="size-6" />
+          <span className="first-letter:uppercase">{severity}</span>
+          <span className="ml-auto font-display text-3xl leading-none tabular-nums">{counts[severity]}</span>
         </button>
       ))}
     </div>

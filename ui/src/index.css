@@ -1,16 +1,29 @@
 @import 'tailwindcss';
 
 @font-face {
-  font-family: 'Familjen Grotesk';
-  src: url('@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2') format('woff2-variations');
-  font-weight: 400 700;
+  font-family: 'IM Fell Double Pica';
+  src: url('@fontsource/im-fell-double-pica/files/im-fell-double-pica-latin-400-normal.woff2') format('woff2');
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Spline Sans Mono';
-  src: url('@fontsource-variable/spline-sans-mono/files/spline-sans-mono-latin-wght-normal.woff2') format('woff2-variations');
-  font-weight: 300 700;
+  font-family: 'EB Garamond';
+  src: url('@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-italic.woff2') format('woff2-variations');
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2') format('woff2');
   font-display: swap;
 }
 
@@ -18,52 +31,53 @@
 
 :root {
   color-scheme: light;
-  --ground: #e9efeb;
-  --surface: #fafcfa;
-  --raised: #f1f5f2;
-  --ink: #11271f;
-  --muted: #50645a;
-  --line: #cbd7d0;
-  --seal: #17483a;
-  --seal-ink: #f4f8f5;
-  --spark: #f0b429;
-  --critical: #a81e17;
-  --high: #a84a08;
-  --medium: #7a5e00;
-  --low: #3d6175;
-  --safe: #1e6b4a;
+  --desk: #481217;
+  --desk-ink: #f4e4c6;
+  --paper: #f7edd9;
+  --shade: #eddfc2;
+  --ink: #2a1611;
+  --muted: #694c40;
+  --line: #c7ae84;
+  --seal: #7a1a1f;
+  --seal-ink: #fbf3e2;
+  --critical: #8e1b1b;
+  --high: #85400a;
+  --medium: #654e00;
+  --low: #3b5262;
+  --safe: #3c5727;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --ground: #0c1512;
-  --surface: #13201b;
-  --raised: #1a2a24;
-  --ink: #e4ede8;
-  --muted: #97aaa1;
-  --line: #2a3d35;
-  --seal: #a9d8c2;
-  --seal-ink: #0c1512;
-  --spark: #f0b429;
-  --critical: #ff8d82;
-  --high: #f7a35c;
-  --medium: #e3c04f;
-  --low: #92bdd4;
-  --safe: #7fd0a8;
+  --desk: #100706;
+  --desk-ink: #ead9ba;
+  --paper: #241613;
+  --shade: #32211b;
+  --ink: #f0e2c8;
+  --muted: #bda58e;
+  --line: #5a4135;
+  --seal: #e59c8c;
+  --seal-ink: #241613;
+  --critical: #f28d7f;
+  --high: #eba263;
+  --medium: #dcc16c;
+  --low: #a7c1cf;
+  --safe: #abc58c;
 }
 
 @theme inline {
-  --font-sans: 'Familjen Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
-  --color-ground: var(--ground);
-  --color-surface: var(--surface);
-  --color-raised: var(--raised);
+  --font-serif: 'EB Garamond', Garamond, Georgia, serif;
+  --font-display: 'IM Fell Double Pica', 'EB Garamond', Georgia, serif;
+  --font-mono: 'Courier Prime', 'Courier New', monospace;
+  --color-desk: var(--desk);
+  --color-desk-ink: var(--desk-ink);
+  --color-paper: var(--paper);
+  --color-shade: var(--shade);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-seal: var(--seal);
   --color-seal-ink: var(--seal-ink);
-  --color-spark: var(--spark);
   --color-critical: var(--critical);
   --color-high: var(--high);
   --color-medium: var(--medium);
@@ -73,12 +87,11 @@
 
 @layer base {
   body {
-    background: var(--ground);
+    background: var(--desk);
     color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    line-height: 1.45;
   }
 
   button:not(:disabled),
@@ -91,15 +104,18 @@
     outline-offset: 2px;
   }
 
+  header :focus-visible {
+    outline-color: var(--desk-ink);
+  }
+
   dialog::backdrop {
-    background: rgb(8 16 13 / 0.55);
+    background: rgb(20 5 5 / 0.65);
   }
 }
 
 @keyframes settle {
   from {
     opacity: 0;
-    transform: translateY(6px);
   }
 }
 
@@ -109,12 +125,34 @@
   }
 }
 
+@keyframes press {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
 @utility animate-settle {
-  animation: settle 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: settle 200ms ease-out;
 }
 
 @utility animate-rise {
   animation: rise 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@utility animate-press {
+  animation: press 320ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+@utility leaf {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow:
+    inset 0 0 0 0.5rem var(--paper),
+    inset 0 0 0 calc(0.5rem + 1px) var(--line),
+    inset 0 0 0 calc(0.5rem + 4px) var(--paper),
+    inset 0 0 0 calc(0.5rem + 5px) var(--line),
+    0 1.5rem 3rem -1rem rgb(0 0 0 / 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {

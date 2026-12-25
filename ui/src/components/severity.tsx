@@ -18,7 +18,7 @@ export function SeverityIcon({ severity, className }: { severity: Severity; clas
 
 export function SeverityLabel({ severity }: { severity: Severity }) {
   return (
-    <span className={cn('inline-flex items-center gap-1.5 text-sm font-semibold', colors[severity])}>
+    <span className={cn('inline-flex items-center gap-1.5 font-semibold', colors[severity])}>
       <SeverityIcon severity={severity} className="size-[1.125rem]" />
       <span className="first-letter:uppercase">{severity}</span>
     </span>

@@ -37,9 +37,9 @@ export function OpenReport({ initialError, onOpen }: Props) {
 
   const Icon = loading ? CircleNotchIcon : FileArrowUpIcon
   return (
-    <main className="mx-auto max-w-2xl px-4 py-10 sm:py-20">
-      <h1 className="text-4xl leading-[1.08] font-bold tracking-[-0.025em] text-balance sm:text-5xl">Open a scan report</h1>
-      <p className="mt-3 max-w-[56ch] text-muted">
+    <main className="leaf mx-auto max-w-3xl px-7 py-12 max-sm:min-h-[80dvh] sm:mt-10 sm:px-16 sm:py-16">
+      <h1 className="font-display text-[2.5rem] leading-[1.05] text-balance sm:text-[3.25rem]">Open a scan report</h1>
+      <p className="mt-4 max-w-[56ch] text-muted">
         Choose a JSON file made with <code className="font-mono text-[0.875em] text-ink">sigilscan dir --report json=scan.json</code>. It is read in this page and never leaves it.
       </p>
       <div
@@ -50,7 +50,7 @@ export function OpenReport({ initialError, onOpen }: Props) {
         onDragLeave={() => setOver(false)}
         onDrop={drop}
         aria-busy={loading}
-        className={cn('mt-8 flex flex-col items-start gap-4 rounded-2xl border-2 border-dashed border-line bg-surface p-6 transition-colors sm:p-10', over && 'border-seal bg-raised')}
+        className={cn('mt-8 flex flex-col items-start gap-4 border-y border-line py-8 transition-colors', over && 'border-seal bg-shade')}
       >
         <Icon weight="duotone" className={cn('size-10 text-seal', loading && 'animate-spin')} aria-hidden />
         <p>{loading ? 'Reading the report' : 'Drop the file here, or pick it from a folder.'}</p>
@@ -60,8 +60,8 @@ export function OpenReport({ initialError, onOpen }: Props) {
         </Button>
       </div>
       {error && (
-        <p role="alert" className="animate-settle mt-4 flex gap-2.5 rounded-xl border border-critical/40 bg-surface p-4">
-          <WarningOctagonIcon weight="duotone" className="mt-0.5 size-5 shrink-0 text-critical" aria-hidden />
+        <p role="alert" className="animate-settle mt-6 flex gap-2.5 font-semibold text-critical">
+          <WarningOctagonIcon weight="duotone" className="mt-0.5 size-6 shrink-0" aria-hidden />
           {error}
         </p>
       )}

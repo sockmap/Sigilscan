@@ -2,14 +2,15 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import type { ComponentProps } from 'react'
 import { cn } from '../../lib/cn'
 
-const styles = cva('inline-flex items-center justify-center gap-2 rounded-lg font-medium whitespace-nowrap transition-colors active:translate-y-px disabled:opacity-50', {
+const styles = cva('inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors disabled:opacity-60', {
   variants: {
     variant: {
-      solid: 'bg-seal text-seal-ink hover:bg-seal/88',
-      outline: 'border border-line bg-surface text-ink hover:bg-raised',
-      ghost: 'text-muted hover:bg-raised hover:text-ink',
+      solid: 'bg-seal text-seal-ink hover:bg-ink hover:text-paper',
+      outline: 'border border-ink text-ink hover:bg-ink hover:text-paper',
+      ghost: 'text-ink hover:bg-shade',
+      desk: 'text-desk-ink underline-offset-4 hover:underline',
     },
-    size: { medium: 'h-10 px-4 text-[0.9375rem]', icon: 'size-10' },
+    size: { medium: 'h-11 px-5', icon: 'size-11' },
   },
   defaultVariants: { variant: 'outline', size: 'medium' },
 })

@@ -1,4 +1,4 @@
-import { MagnifyingGlassIcon, ShieldCheckIcon } from '@phosphor-icons/react'
+import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { useDeferredValue, useMemo, useState } from 'react'
 import { useMediaQuery } from '../lib/hooks'
 import { filterFindings, plural, type Finding, type Report, type Severity } from '../lib/report'
@@ -9,7 +9,7 @@ import { SeverityFilter, Summary } from './summary'
 import { Button } from './ui/button'
 import { Sheet } from './ui/sheet'
 
-const fieldStyle = 'h-11 w-full rounded-lg border border-line bg-surface text-[0.9375rem] placeholder:text-muted'
+const fieldStyle = 'h-12 w-full border-b border-ink bg-transparent placeholder:text-muted placeholder:italic'
 
 export function ReportView({ report }: { report: Report }) {
   const [text, setText] = useState('')
@@ -39,7 +39,7 @@ export function ReportView({ report }: { report: Report }) {
   }
 
   return (
-    <main className="mx-auto max-w-[82rem] space-y-6 px-4 pt-4 pb-16 sm:px-6 sm:pt-8">
+    <main className="leaf mx-auto mt-16 max-w-[80rem] space-y-6 px-6 pt-8 pb-10 sm:mt-16 sm:mb-10 sm:w-[calc(100%-4rem)] sm:px-14 sm:pt-10">
       <Summary report={report} />
       <ScanNotes scan={report.scan} />
       {report.findings.length === 0 ? (
@@ -47,11 +47,11 @@ export function ReportView({ report }: { report: Report }) {
       ) : (
         <>
           <SeverityFilter report={report} selected={severities} onToggle={toggleSeverity} />
-          <div className="flex flex-col gap-2 sm:flex-row">
+          <div className="flex flex-col gap-3 sm:flex-row sm:gap-8">
             <label className="relative flex-1">
               <span className="sr-only">Search findings</span>
-              <MagnifyingGlassIcon weight="duotone" className="pointer-events-none absolute top-3 left-3 size-5 text-muted" aria-hidden />
-              <input type="search" value={text} onChange={(event) => setText(event.target.value)} placeholder="Search path, rule, commit or author" className={`${fieldStyle} pr-3 pl-10`} />
+              <MagnifyingGlassIcon weight="duotone" className="pointer-events-none absolute top-3 left-0 size-6 text-muted" aria-hidden />
+              <input type="search" value={text} onChange={(event) => setText(event.target.value)} placeholder="Search path, rule, commit or author" className={`${fieldStyle} pr-1 pl-9`} />
             </label>
             <label className="sm:w-64">
               <span className="sr-only">Rule</span>
@@ -65,21 +65,23 @@ export function ReportView({ report }: { report: Report }) {
               </select>
             </label>
           </div>
-          <p role="status" className={filtered ? 'text-sm text-muted' : 'sr-only'}>
+          <p role="status" className={filtered ? 'text-base text-muted italic' : 'sr-only'}>
             Showing {visible.length.toLocaleString('en')} of {plural(report.findings.length, 'secret')}
           </p>
           {visible.length === 0 ? (
-            <div className="rounded-xl border border-line bg-surface p-8">
-              <p className="font-semibold">Nothing matches these filters</p>
+            <div className="border-y border-line py-10 text-center">
+              <p className="font-display text-2xl">Nothing matches these filters</p>
               <Button className="mt-4" onClick={clear}>
                 Clear filters
               </Button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
-              <FindingList findings={visible} rules={rules} selected={selected} onSelect={setChosen} />
+            <div className="grid grid-cols-1 items-start lg:grid-cols-2">
+              <div className="lg:pr-10">
+                <FindingList findings={visible} rules={rules} selected={selected} onSelect={setChosen} />
+              </div>
               {wide && selected && (
-                <aside aria-label="Selected finding" className="sticky top-6 max-h-[calc(100dvh-3rem)] overflow-y-auto rounded-xl border border-line bg-surface p-6">
+                <aside aria-label="Selected finding" className="sticky top-6 max-h-[calc(100dvh-3rem)] self-stretch overflow-y-auto border-l border-line pl-10">
                   <FindingDetail finding={selected} rule={rules.get(selected.ruleId)} />
                 </aside>
               )}
@@ -92,16 +94,15 @@ export function ReportView({ report }: { report: Report }) {
           )}
         </>
       )}
-      <footer className="border-t border-line pt-5 text-sm text-muted">Sigilscan {report.tool.version}. Secrets are redacted in this file, and it loads nothing from the network.</footer>
+      <footer className="pt-4 text-center text-base text-muted italic">Sigilscan {report.tool.version}. Secrets are redacted in this file, and it loads nothing from the network.</footer>
     </main>
   )
 }
 
 function Clean() {
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:p-10">
-      <ShieldCheckIcon weight="duotone" className="size-14 shrink-0 text-safe" aria-hidden />
-      <p className="max-w-[58ch]">
+    <div className="py-4 text-center">
+      <p className="mx-auto max-w-[54ch] text-xl text-pretty">
         No rule matched in what was scanned. That is not proof: a password written in prose, a secret split over two strings, or a format without a rule would not show up here.
       </p>
     </div>
