@@ -104,7 +104,7 @@ func checkConnectionURL(m Match) Verdict {
 var keyExclusions = []string{
 	"public", "tokeniz", "_url", "_uri", "url_", "endpoint", "path", "file", "dir", "length", "expir", "ttl", "count",
 	"header", "field", "regex", "pattern", "format", "label", "hint", "error", "message", "policy", "param", "name",
-	"hash", "digest", "checksum", "type", "limit", "version", "prefix",
+	"hash", "digest", "checksum", "strength", "type", "limit", "version", "prefix",
 }
 
 var unquotedExtensions = map[string]bool{
@@ -205,7 +205,7 @@ func keyBase64(body string) string {
 	body = strings.NewReplacer(`\r`, "\n", `\n`, "\n").Replace(body)
 	var encoded strings.Builder
 	for line := range strings.SplitSeq(body, "\n") {
-		line = strings.Trim(line, " \t\r\"',+;\\")
+		line = strings.Trim(line, " \t\r\"',;\\")
 		if strings.Contains(line, ":") || strings.HasPrefix(line, "=") {
 			continue
 		}

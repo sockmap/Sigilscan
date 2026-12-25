@@ -24,7 +24,7 @@ var (
 )
 
 const assignment = `["'\x60]?\]?\s*(?::\s*[A-Za-z]+\s*)?(?::=|=>|=|:)\s*`
-const quotedOrBare = `(?:["'\x60]([^"'\x60\r\n]{8,200})["'\x60]|([^\s"'\x60;,#<>(){}\[\]\\]{8,200}))`
+const quotedOrBare = `(?:["'\x60]([^"'\x60\r\n]{8,200})["'\x60]|([^\s"'\x60;,<>(){}\[\]\\]{8,200}))`
 
 const (
 	rotate       = "Revoke the credential at the provider, issue a new one, and load it from the environment or a secret manager."
@@ -288,7 +288,7 @@ func Builtin() []*Rule {
 			Description: "A random-looking value assigned to a name such as token, secret or api_key.",
 			Remediation: rotate + rewriteNotes,
 			Keywords:    []string{"secret", "token", "api_key", "apikey", "api-key", "access_key", "accesskey", "auth_key", "authkey", "signing_key", "encryption_key", "credential"},
-			Pattern:     regexp.MustCompile(`(?i)([a-z0-9_.\-]{0,64}(?:secret|token|api[_-]?key|access[_-]?key|auth[_-]?key|signing[_-]?key|encryption[_-]?key|credential)[a-z0-9_.\-]{0,40})` + assignment + `(?:["'\x60]([^"'\x60\r\n]{16,200})["'\x60]|([^\s"'\x60;,#<>(){}\[\]\\]{16,200}))`),
+			Pattern:     regexp.MustCompile(`(?i)([a-z0-9_.\-]{0,64}(?:secret|token|api[_-]?key|access[_-]?key|auth[_-]?key|signing[_-]?key|encryption[_-]?key|credential)[a-z0-9_.\-]{0,40})` + assignment + `(?:["'\x60]([^"'\x60\r\n]{16,200})["'\x60]|([^\s"'\x60;,<>(){}\[\]\\]{16,200}))`),
 			Lead:        64, Reach: 320, MinEntropy: 3.5, SecretGroups: []int{2, 3}, Guessable: true,
 			Check: checkGenericSecret,
 		},
