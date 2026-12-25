@@ -1,0 +1,13 @@
+/bin/
+/dist/
+*.exe
+*.test
+*.prof
+node_modules/
+/internal/report/dist/*
+!/internal/report/dist/.gitkeep
+/ui/coverage/
+/ui/shots/
+/out/
+.env
+.env.*
